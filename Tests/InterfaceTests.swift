@@ -9,6 +9,12 @@ enum InterfaceTests {
     }
     print("PASS RowAccess mock — Updates selection visibility for hover, selection and VoiceOver")
 
+    precondition(tabs == ["Clean", "Apps", "Optimize", "Analyze", "Status"])
+    for selected in tabs.indices {
+      let hints = tabs.indices.map { InterfaceNavigation.tabHint($0 == selected) }
+      precondition(hints.indices.filter { !hints[$0].isEmpty } == [selected])
+      precondition(hints[selected] == localized("Use the left and right arrow keys to move between tabs"))
+    }
     let directions: [KeyEquivalent] = [.leftArrow, .rightArrow]
     for i in tabs.indices {
       for key in directions {

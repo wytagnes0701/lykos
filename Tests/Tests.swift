@@ -36,6 +36,7 @@ import UserNotifications
       return
     }
     if CommandLine.arguments.dropFirst().first == "--mock-app-transactions" {
+      try SyntheticHistory.run()
       try await AppTransactionTests.run()
       return
     }

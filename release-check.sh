@@ -35,6 +35,9 @@ cp -R Sources Tests Assets Localization Acceptance Info.plist LICENSE THIRD_PART
     Sources/*.swift Tests/MenuBarRender.swift .build/testprobe.o -o .build/menu-render
   .build/menu-render
   ./Acceptance/review.sh >review.log 2>&1 || { tail -50 review.log; exit 1; }
+  [[ $(grep -c '^PASS' tests.log) -ge 258 ]]
+  [[ $(grep -c '^PASS' events.log) -ge 259 ]]
+  [[ $(grep -c '^PASS' review.log) -eq 11 ]]
   echo "Passed $(grep -c '^PASS' review.log) language runs for Status and review dialogs."
   echo "Passed $(grep -c '^PASS' tests.log) standard and $(grep -c '^PASS' events.log) event-enabled groups."
 )
