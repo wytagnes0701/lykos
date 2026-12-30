@@ -498,9 +498,17 @@ In Optimize, choose All and scroll to System maintenance. Click Review… beside
 
 ## Verification
 
-Run `./test.sh` first to rebuild the test executable. The standard suite uses disposable fixtures, injected operations and read-only system probes. It does not remove installed applications. The Awake tests use unlaunched process objects and simulated battery readings.
+For the complete automated local release gate, run [verify-all.sh](verify-all.sh) on an Apple silicon Mac. It builds and replaces the Personal Edition image in `dist/`. It does not install the app or run interactive pointer tests.
 
-For a fresh checkout, run the [public verification suite](Acceptance/verify.py) with Python 3.9 or later. It rebuilds the tests, runs the standard checks, checks compiled translations and exercises mock services and offscreen interfaces. It needs no private captures. Historical comparisons against another installed app and archived machine-specific readings are excluded.
+```sh
+./verify-all.sh
+```
+
+See [Development](DEVELOPMENT.md) for individual commands, generated files, exclusions and troubleshooting. [Architecture](ARCHITECTURE.md) maps the main code paths. Review [Safety](SAFETY.md) and [agent instructions](AGENTS.md) before modifying an operation.
+
+For just the standard suite, run `./test.sh`. The standard suite uses disposable fixtures, injected operations and read-only system probes. It does not remove installed applications. The Awake tests use unlaunched process objects and simulated battery readings.
+
+For a fresh checkout, run the [public verification suite](Acceptance/verify.py) with Python 3.9 or later. It rebuilds the tests, runs the standard checks, checks compiled translations and exercises mock services and offscreen interfaces. It checks the navigation focus rules, historical translation prefixes and synthetic inventory, update, startup and disk cases without private captures. Historical comparisons against another installed app and archived machine-specific readings are excluded.
 
 ```sh
 python3 Acceptance/verify.py
@@ -545,6 +553,8 @@ The update check requires at least one available update. Add `--processes` to ch
 It opens the shortcut choices without assigning a key. Add `--optimize` to open the task list, select local checks, switch tabs, reopen the list, clear the selection and verify Escape. The test never starts maintenance. Add `--analyze` to scan Applications, select an app, review the sidebar and clear the selection without removing anything. With App Store lookups enabled, this test also contacts Apple for receipt-bearing apps.
 
 ## Project background
+
+See the [changelog](CHANGELOG.md) for the release history and the [roadmap](ROADMAP.md) for proposed improvements.
 
 Mole, Caffeine and Stats inspired Lykos. Lykos has its own bundle identifier and runs independently. Some controls require separate utilities. See [Temporary system controls](#temporary-system-controls) for prerequisites.
 
