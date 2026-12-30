@@ -8,7 +8,7 @@ Lykos was built through vibe coding with the GPT-6.3 Astra model. It draws inspi
 
 Lykos is a native SwiftUI and SceneKit utility for reviewing files, managing apps, running maintenance and monitoring your Mac. It works independently of Mole.app, its privileged helper and the `mo` CLI.
 
-[Upgrade](#upgrading-from-burrow-next) · [Build and run](#build-and-run) · [Personal Edition DMG](#personal-edition-disk-image) · [Dry-Run](#dry-run) · [Safety](#scope-and-safety) · [Awake](#awake) · [Menu bar](#menu-bar) · [Verification](#verification)
+[Architecture](#application-architecture-diagram) · [Upgrade](#upgrading-from-burrow-next) · [Build and run](#build-and-run) · [Personal Edition DMG](#personal-edition-disk-image) · [Dry-Run](#dry-run) · [Safety](#scope-and-safety) · [Awake](#awake) · [Menu bar](#menu-bar) · [Verification](#verification)
 
 | Tab | What you can do |
 | --- | --- |
@@ -33,6 +33,18 @@ The readings change once a second. The Dry-Run example excludes the busy player 
 ![Dry-Run preview with one protected cache](docs/images/dry-run.png)
 
 [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Development](DEVELOPMENT.md) · [Security](SECURITY.md)
+
+## Application Architecture Diagram
+
+[Open the full-size diagram](docs/images/architecture.svg)
+
+![Lykos routes requested changes to a Dry-Run preview or to feature-specific safety checks before local execution or privileged XPC.](docs/images/architecture.svg)
+
+[Lykos.swift](Sources/Lykos.swift) coordinates the main window and menu bar. Clean, AI, Analyze and the three Apps sections each keep their results in a separate [Store](Sources/Files.swift). Read-only scans and monitoring can return results directly to the UI. The lower half of the diagram follows a request to change something.
+
+For example, when you review a cleanup, [Dry-Run](Sources/DryRun.swift) can show the estimated size and protected items without moving files. A live removal checks the reviewed selection and exclusions again. Eligible user files go to Trash by default.
+
+[ProcessRunner](Sources/ProcessRunner.swift) handles ordinary commands. [Awake](Sources/Tools.swift) and [Speed Test](Sources/Network.swift) manage their own long-running processes. Privileged cleanup and fan control use [CleanClient](Sources/CleanClient.swift) and [FanClient](Sources/FanClient.swift) to contact separate services. The locally signed Personal Edition cannot register these helpers.
 
 ## Upgrading from Burrow Next
 
