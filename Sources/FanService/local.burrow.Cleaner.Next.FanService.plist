@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>local.burrow.Cleaner.Next.FanService</string>
+<key>BundleProgram</key><string>Contents/MacOS/LykosFanService</string>
+<key>MachServices</key><dict><key>local.burrow.Cleaner.Next.FanService</key><true/></dict>
+<key>RunAtLoad</key><true/>
+<key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+</dict></plist>

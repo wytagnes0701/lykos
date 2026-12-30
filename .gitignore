@@ -1,0 +1,48 @@
+# Finder metadata
+.DS_Store
+._*
+
+# Compiled binaries, temporary test runs and generated translations
+.build/
+DerivedData/
+*.dSYM/
+*.xcresult/
+xcuserdata/
+
+# Local app bundles and Personal Edition installers with checksums
+Burrow.app/
+Burrow Next.app/
+Lykos.app/
+/dist/
+*.dmg
+*.dmg.sha256
+
+# Private regression captures, historical archives and rollback copies
+/Tests/Fixtures/Local/
+/.archive/
+
+# Local reports and notes. Keep shared Markdown guides and audit scripts tracked.
+*.local.md
+/Audit/Private/
+/Audit/FileInventory/*.csv
+/Audit/FileInventory/empty-directories.txt
+*.log
+
+# Local environment and signing credentials
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+*.provisionprofile
+
+# Private development records excluded from the public source tree
+/Audit/
+/AUDIT.md
+/PARITY.md
+/Tests/Fixtures/
+/output/
+*.pem
+*.p8
+*.keychain-db

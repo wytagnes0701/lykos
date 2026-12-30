@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>Lykos</string>
+	<key>CFBundleIconFile</key>
+	<string>Lykos</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.burrow.Cleaner.Next</string>
+	<key>CFBundleDisplayName</key>
+	<string>Lykos</string>
+	<key>CFBundleName</key>
+	<string>Lykos</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.1</string>
+	<key>CFBundleVersion</key>
+	<string>42</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Analyze measures storage occupied by your Photos library when a disk scan reaches it.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>A disk scan may encounter your media library. Allow access to include its files when measuring storage.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Measure files in the folder you selected.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Measure files in the folder you selected.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Find installer packages for your review.</string>
+</dict>
+</plist>

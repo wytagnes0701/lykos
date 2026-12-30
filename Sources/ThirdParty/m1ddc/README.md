@@ -1,0 +1,1 @@
+Unmodified Objective-C sources and headers from [m1ddc v1.3.4](https://github.com/waydabber/m1ddc/tree/v1.3.4), MIT license. Lykos builds this as a separate, unprivileged Apple silicon command and includes the license in the application resources. Lykos invokes only UUID-scoped standby queries and confirmed power changes.
