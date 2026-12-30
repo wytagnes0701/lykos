@@ -51,3 +51,7 @@ The automated gate excludes real-pointer sessions, comparison against a running 
 ## Moving between machines
 
 A source ZIP contains files from one revision without Git history. Use a clone when you need shared history. Check `git status -sb`, `git remote -v` and the author identity before publishing. A separate checkout does not update another repository automatically. Keep credentials, personal captures and archives out of commits.
+
+## Repository checks
+
+The [macOS workflow](.github/workflows/macos.yml) runs the local gate for pushes and pull requests targeting `main` and supports manual runs. It uses a hosted Apple silicon runner and does not publish the resulting app, installer or logs as artifacts. Console output can be public. Use synthetic examples and avoid printing credentials or private paths. See the [repository setup checklist](docs/GITHUB.md) for settings that require maintainer access.

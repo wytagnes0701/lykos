@@ -2,14 +2,12 @@
 
 This file summarizes changes that matter when building, testing or upgrading Lykos. Build 42 is the first revision in the public Git history. Earlier entries record the development lineage.
 
-## Unreleased
+## 1.1.0 · Build 42 · Lykos
 
+- Added macOS CI, contribution templates, [privacy guidance](PRIVACY.md) and illustrated examples.
 - Added [verify-all.sh](verify-all.sh) for local regression, release and Personal Edition image verification.
 - Restored checks for the navigation focus effect, accessible selection and historical localization rows. Added synthetic app inventory, update routing, Startup and disk grouping regressions without private machine captures.
 - Documented [development](DEVELOPMENT.md), [architecture](ARCHITECTURE.md), [safety](SAFETY.md) and [future work](ROADMAP.md). No change to the production app or build number.
-
-## 1.1 · Build 42 · Lykos
-
 - Renamed Burrow Next to Lykos while preserving the existing bundle ID, settings and recovery records. See [upgrade instructions](README.md#upgrading-from-burrow-next).
 - Added GPU and SSD percentage defaults alongside CPU and RAM. The upper red marker shows upload speed and the lower blue marker shows download speed. Explicit user choices take precedence.
 - Prepared a standalone source release with Apache 2.0 terms, third-party notices and a public test suite.

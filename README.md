@@ -2,7 +2,9 @@
 
 Lykos was built through vibe coding with the GPT-6.3 Astra model. It draws inspiration from **Mole** for Mac cleanup, **Caffeine** for keeping your Mac awake, and **Stats** for menu bar monitoring.
 
-**Version 1.1 · Build 42 · Personal Edition · macOS 14 or later · Apple silicon**
+![macOS 14 or later](docs/images/macos.svg) ![Apple silicon](docs/images/chip.svg) [![Apache 2.0 license](docs/images/license.svg)](LICENSE)
+
+**Version 1.1 · Build 42 · Personal Edition**
 
 Lykos is a native SwiftUI and SceneKit utility for reviewing files, managing apps, running maintenance and monitoring your Mac. It works independently of Mole.app, its privileged helper and the `mo` CLI.
 
@@ -17,6 +19,16 @@ Lykos is a native SwiftUI and SceneKit utility for reviewing files, managing app
 | [Status](#status) | Inspect resource usage, processes and hardware readings. |
 
 Open **More** with the wolf button or ⇧⌘M for Settings, Awake, [Network & Speed Test](#network-and-speed-test) and other utilities. All available features are free. No account, activation or trial is required. Some features depend on permissions, hardware or separately installed tools.
+
+## See Lykos in action
+
+![Menu bar with CPU, RAM, GPU and SSD readings, red upload and blue download rates](docs/images/menu-bar.gif)
+
+The menu bar shows upload above download. In the Dry-Run example below, the player cache is in use, so only the editor cache and archived log count toward the 328 MB estimate. Both examples use the app’s views with fictional data.
+
+<img src="docs/images/dry-run.png" width="640" alt="Dry-Run preview showing two eligible items, one protected cache and the Export Report button">
+
+[Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Development](DEVELOPMENT.md) · [Security](SECURITY.md)
 
 ## Upgrading from Burrow Next
 
