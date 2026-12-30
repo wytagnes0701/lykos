@@ -1,14 +1,14 @@
 # Lykos
 
-Lykos was built through vibe coding with the GPT-6.3 Astra model. It draws inspiration from **Mole** for Mac cleanup, **Caffeine** for keeping your Mac awake, and **Stats** for menu bar monitoring.
+**A native macOS utility for disk cleanup, storage analysis, system monitoring, app management and keeping your Mac awake. Built with Swift and SwiftUI.**
 
-![macOS 14 or later](docs/images/macos.svg) ![Apple silicon](docs/images/chip.svg) [![Apache 2.0 license](docs/images/license.svg)](LICENSE)
+![macOS 14 or later](docs/images/macos.svg) ![Apple silicon](docs/images/chip.svg) ![Swift](docs/images/swift.svg) ![SwiftUI](docs/images/swiftui.svg) [![Apache 2.0 license](docs/images/license.svg)](LICENSE)
 
 **Version 1.1 · Build 42 · Personal Edition**
 
-Lykos is a native SwiftUI and SceneKit utility for reviewing files, managing apps, running maintenance and monitoring your Mac. It works independently of Mole.app, its privileged helper and the `mo` CLI.
+Lykos was built through vibe coding with the GPT-6.3 Astra model. It draws inspiration from [Mole](https://github.com/tw93/Mole) for Mac cleanup, [Caffeine](https://www.caffeine-app.net/) for keeping your Mac awake, and [Stats](https://github.com/exelban/stats) for menu bar monitoring.
 
-[Architecture](#application-architecture-diagram) · [Upgrade](#upgrading-from-burrow-next) · [Build and run](#build-and-run) · [Personal Edition DMG](#personal-edition-disk-image) · [Dry-Run](#dry-run) · [Safety](#scope-and-safety) · [Awake](#awake) · [Menu bar](#menu-bar) · [Verification](#verification)
+Lykos uses SceneKit for visualizations and runs independently of Mole.app, its privileged helper and the `mo` CLI.
 
 | Tab | What you can do |
 | --- | --- |
@@ -19,6 +19,16 @@ Lykos is a native SwiftUI and SceneKit utility for reviewing files, managing app
 | [Status](#status) | Inspect resource usage, processes and hardware readings. |
 
 Open **More** with the wolf button or ⇧⌘M for Settings, Awake, [Network & Speed Test](#network-and-speed-test) and other utilities. All available features are free. No account, activation or trial is required. Some features depend on permissions, hardware or separately installed tools.
+
+## Table of Contents
+
+- **Get started** · [Demo](#see-lykos-in-action) · [Upgrade](#upgrading-from-burrow-next) · [Build and run](#build-and-run) · [Personal Edition DMG](#personal-edition-disk-image)
+- **Review changes** · [Dry-Run](#dry-run) · [Scope and safety](#scope-and-safety) · [Review controls](#review-controls)
+- **Clean and analyze** · [Clean](#clean) · [AI Tool Cleanup](#ai-tool-cleanup-and-care) · [Optimize](#optimize) · [Analyze](#analyze)
+- **Manage apps** · [Apps](#apps) · [Uninstall](#uninstall) · [Updates](#updates) · [Startup](#startup-services) · [Leftover alerts](#app-leftover-alerts) · [Local updates](#local-updates)
+- **Monitor your Mac** · [Status](#status) · [Menu bar](#menu-bar) · [Network and speed test](#network-and-speed-test) · [Temporary system controls](#temporary-system-controls)
+- **Tools and preferences** · [Awake](#awake) · [Doctor and desktop tools](#doctor-and-desktop-tools) · [Navigation and shortcuts](#navigation-and-shortcuts) · [Language](#language)
+- **Project** · [Architecture](#application-architecture-diagram) · [Verification](#verification) · [Background](#project-background) · [License and security](#license-and-security) · [Artwork](#artwork)
 
 ## See Lykos in action
 
