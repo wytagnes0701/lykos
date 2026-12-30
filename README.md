@@ -22,11 +22,15 @@ Open **More** with the wolf button or ⇧⌘M for Settings, Awake, [Network & Sp
 
 ## See Lykos in action
 
-![Menu bar with CPU, RAM, GPU and SSD readings, red upload and blue download rates](docs/images/menu-bar.gif)
+[Open the offline browser demo](docs/demo.html) · [View the animated GIF](docs/images/menu-bar.gif) · [View the Dry-Run screenshot](docs/images/dry-run.png)
 
-The menu bar shows upload above download. In the Dry-Run example below, the player cache is in use, so only the editor cache and archived log count toward the 328 MB estimate. Both examples use the app’s views with fictional data.
+If you see Markdown source, open `docs/demo.html` in a web browser or switch to Markdown Preview in your editor.
 
-<img src="docs/images/dry-run.png" width="640" alt="Dry-Run preview showing two eligible items, one protected cache and the Export Report button">
+![Menu bar showing upload in red and download in blue](docs/images/menu-bar.gif)
+
+The readings change once a second. The Dry-Run example excludes the busy player cache from the estimate. Both views use fictional data.
+
+![Dry-Run preview with one protected cache](docs/images/dry-run.png)
 
 [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Development](DEVELOPMENT.md) · [Security](SECURITY.md)
 
