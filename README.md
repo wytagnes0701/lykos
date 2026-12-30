@@ -36,9 +36,23 @@ The readings change once a second. The Dry-Run example excludes the busy player 
 
 ## Application Architecture Diagram
 
-[Open the full-size diagram](docs/images/architecture.svg)
+```mermaid
+flowchart TD
+    app["Lykos.app<br/>SwiftUI · AppKit · SceneKit"]
+    app --> scans["Store instances<br/>Clean · AI · Apps · Analyze"]
+    app --> jobs["MaintenanceState<br/>Optimize"]
+    app --> tools["Status and tools<br/>Hardware · Network · Awake"]
 
-![Lykos routes requested changes to a Dry-Run preview or to feature-specific safety checks before local execution or privileged XPC.](docs/images/architecture.svg)
+    scans --> action["User requests a change"]
+    jobs --> action
+    tools --> action
+    action --> mode{"Dry-Run enabled?"}
+    mode -->|Yes| preview["In-memory preview<br/>Estimates and protected items"]
+    preview -.->|Optional export| report["JSON file"]
+    mode -->|No| checks["Feature-specific checks<br/>Approvals and target validation"]
+    checks -->|Local| localOps["Native APIs · ProcessRunner<br/>Dedicated child processes"]
+    checks -->|Privileged XPC| helpers["CleanService · FanService<br/>Requires an authorized installation"]
+```
 
 [Lykos.swift](Sources/Lykos.swift) coordinates the main window and menu bar. Clean, AI, Analyze and the three Apps sections each keep their results in a separate [Store](Sources/Files.swift). Read-only scans and monitoring can return results directly to the UI. The lower half of the diagram follows a request to change something.
 
