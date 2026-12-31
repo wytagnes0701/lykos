@@ -54,4 +54,10 @@ A source ZIP contains files from one revision without Git history. Use a clone w
 
 ## Repository checks
 
-The [macOS workflow](.github/workflows/macos.yml) runs the local gate for pushes and pull requests targeting `main` and supports manual runs. It uses a hosted Apple silicon runner and does not publish the resulting app, installer or logs as artifacts. Console output can be public. Use synthetic examples and avoid printing credentials or private paths. See the [repository setup checklist](docs/GITHUB.md) for settings that require maintainer access.
+The [CI workflow](.github/workflows/macos.yml) checks local documentation links, heading anchors, code fences and SVG syntax on Ubuntu. Run `python3 Acceptance/check_docs.py` from the checkout root to reproduce these checks.
+
+- Changes limited to root Markdown guides, documentation under `docs/` and issue or pull request templates skip the macOS job. The workflow checks both sides of renames and compares the complete push or pull request.
+- Changes to source, build files, tests, CI or the bundled `THIRD_PARTY_NOTICES.md` also run `./verify-all.sh` on Apple silicon. Mixed changes and unavailable comparison commits select the full gate.
+- Choose **Run workflow** on GitHub Actions for a full run even when the last change only affected documentation.
+
+The workflow does not publish installers or require signing secrets. Console output can be public. Use synthetic examples and keep credentials and private paths out of logs. See the [repository setup checklist](docs/GITHUB.md) for maintainer settings.

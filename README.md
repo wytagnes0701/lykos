@@ -5,7 +5,7 @@
 A free, native macOS utility for Apple silicon Macs running macOS 14 or later. No account or subscription required.
 
 ![macOS 14 or later](docs/images/macos.svg) ![Apple silicon](docs/images/chip.svg) ![Swift](docs/images/swift.svg) ![SwiftUI](docs/images/swiftui.svg) [![Apache 2.0 license](docs/images/license.svg)](LICENSE)
-[![macOS regression tests](https://github.com/wytagnes0701/lykos/actions/workflows/macos.yml/badge.svg?branch=main)](https://github.com/wytagnes0701/lykos/actions/workflows/macos.yml) [![Latest release](https://img.shields.io/github/v/release/wytagnes0701/lykos)](https://github.com/wytagnes0701/lykos/releases/latest)
+[![Documentation and conditional macOS checks](https://github.com/wytagnes0701/lykos/actions/workflows/macos.yml/badge.svg?branch=main)](https://github.com/wytagnes0701/lykos/actions/workflows/macos.yml) [![Latest release](https://img.shields.io/github/v/release/wytagnes0701/lykos)](https://github.com/wytagnes0701/lykos/releases/latest)
 
 [Features](#features) · [Dry-Run](#dry-run) · [Quick start](#quick-start) · [Documentation](#documentation) · [Credits](#credits)
 
