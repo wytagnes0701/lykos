@@ -2,6 +2,32 @@
 
 Lykos has one macOS app, two privileged service executables and a standalone display utility. [build.sh](build.sh) defines the targets, compiler flags, resource copying and signing order. The executable targets deliberately use different source lists.
 
+## Application Architecture Diagram
+
+```mermaid
+flowchart TD
+    app["Lykos.app<br/>SwiftUI · AppKit · SceneKit"]
+    app --> scans["Store instances<br/>Clean · AI · Apps · Analyze"]
+    app --> jobs["MaintenanceState<br/>Optimize"]
+    app --> tools["Status and tools<br/>Hardware · Network · Awake"]
+
+    scans --> action["User requests a change"]
+    jobs --> action
+    tools --> action
+    action --> mode{"Dry-Run enabled?"}
+    mode -->|Yes| preview["In-memory preview<br/>Estimates and protected items"]
+    preview -.->|Optional export| report["JSON file"]
+    mode -->|No| checks["Feature-specific checks<br/>Approvals and target validation"]
+    checks -->|Local| localOps["Native APIs · ProcessRunner<br/>Dedicated child processes"]
+    checks -->|Privileged XPC| helpers["CleanService · FanService<br/>Requires an authorized installation"]
+```
+
+[Lykos.swift](Sources/Lykos.swift) coordinates the main window and menu bar. Clean, AI, Analyze and the three Apps sections each keep their results in a separate [Store](Sources/Files.swift). Read-only scans and monitoring can return results directly to the UI. The lower half of the diagram follows a request to change something.
+
+For example, when you review a cleanup, [Dry-Run](Sources/DryRun.swift) can show the estimated size and protected items without moving files. A live removal checks the reviewed selection and exclusions again. Eligible user files go to Trash by default.
+
+[ProcessRunner](Sources/ProcessRunner.swift) handles ordinary commands. [Awake](Sources/Tools.swift) and [Speed Test](Sources/Network.swift) manage their own long-running processes. Privileged cleanup and fan control use [CleanClient](Sources/CleanClient.swift) and [FanClient](Sources/FanClient.swift) to contact separate services. The locally signed Personal Edition cannot register these helpers.
+
 ## Following an action
 
 1. [Lykos.swift](Sources/Lykos.swift) owns the app lifecycle and tab shell. [InterfaceNavigation.swift](Sources/InterfaceNavigation.swift) handles tab movement, focus and accessibility.

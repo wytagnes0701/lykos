@@ -46,7 +46,7 @@ After `./test.sh`, run `.build/tests --mock-app-transactions` for synthetic proj
 
 Append translations to [labels.txt](Localization/labels.txt) in header order. Preserve placeholders and previous rows. The hashes cover historical prefixes, including the language header. A failure should prompt a review of the changed rows. Do not regenerate hashes just to silence a failure.
 
-The automated gate excludes real-pointer sessions, comparison against a running reference app, live Trash exercises, two-version replacement, public signing and notarization. See [interactive checks](README.md#interactive-checks) and [release checks](README.md#release-checks) for separate prerequisites. The Personal Edition disk image is for local use.
+The automated gate excludes real-pointer sessions, comparison against a running reference app, live Trash exercises, two-version replacement, public signing and notarization. See [interactive checks](docs/VERIFICATION.md#interactive-checks) and [release checks](docs/VERIFICATION.md#release-checks) for separate prerequisites. The Personal Edition disk image is for local use.
 
 ## Moving between machines
 

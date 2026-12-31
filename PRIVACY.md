@@ -26,6 +26,6 @@ Builds sharing the same bundle identifier may read the same preferences and reco
 
 Grant only the permissions needed for the task. Review or revoke access in **System Settings → Privacy & Security**. Denying access can leave scans incomplete. Full Disk Access is optional and broadens what Lykos can inspect.
 
-[Dry-Run](README.md#dry-run) previews changes in memory. It can still query update services and prompt for access. Export Report writes JSON to your chosen location and can include paths and process IDs. Copied reports may contain app names, volume names and network details. Check for synced folders and shared clipboards before exporting or copying.
+[Dry-Run](docs/USER_GUIDE.md#dry-run) previews changes in memory. It can still query update services and prompt for access. Export Report writes JSON to your chosen location and can include paths and process IDs. Copied reports may contain app names, volume names and network details. Check for synced folders and shared clipboards before exporting or copying.
 
 Use fictional data in public reports. Never post raw exports, conversations, logs or system diagnostics. Follow [SECURITY.md](SECURITY.md) for private disclosures.
