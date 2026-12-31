@@ -4,6 +4,8 @@
 
 ![macOS 14 or later](docs/images/macos.svg) ![Apple silicon](docs/images/chip.svg) ![Swift](docs/images/swift.svg) ![SwiftUI](docs/images/swiftui.svg) [![Apache 2.0 license](docs/images/license.svg)](LICENSE)
 
+[![macOS regression tests](https://github.com/wytagnes0701/lykos/actions/workflows/macos.yml/badge.svg?branch=main)](https://github.com/wytagnes0701/lykos/actions/workflows/macos.yml) [![Latest release](https://img.shields.io/github/v/release/wytagnes0701/lykos)](https://github.com/wytagnes0701/lykos/releases/latest)
+
 **Version 1.1 · Build 42 · Personal Edition**
 
 Lykos was built through vibe coding with the GPT-6.3 Astra model. It draws inspiration from [Mole](https://github.com/tw93/Mole) for Mac cleanup, [Caffeine](https://www.caffeine-app.net/) for keeping your Mac awake, and [Stats](https://github.com/exelban/stats) for menu bar monitoring.
@@ -84,7 +86,16 @@ Use `LYKOS_SIMULATE=1` for previews and `LYKOS_SIGN_IDENTITY` for release signin
 
 ## Build and run
 
-Use Xcode with the macOS SDK and command-line tools. Run these commands from the project root. If a workspace copy is already running, quit it before rebuilding. When the menu bar is enabled, closing the window may leave the app running.
+Install Xcode with the macOS SDK and command-line tools. To get the current development version, clone the repository in Terminal.
+
+```sh
+git clone https://github.com/wytagnes0701/lykos.git
+cd lykos
+```
+
+For a tagged version, see the [source releases](https://github.com/wytagnes0701/lykos/releases). Extract the source archive and open its folder in Terminal if you prefer to build without Git.
+
+Run these commands from the project root. If a workspace copy is already running, quit it before rebuilding. When the menu bar is enabled, closing the window may leave the app running.
 
 ```sh
 ./test.sh
