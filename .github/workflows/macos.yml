@@ -9,12 +9,30 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: macos-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.check.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check documentation and identify changed files
+        id: check
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 Acceptance/check_docs.py
+
   regression:
+    needs: docs
+    if: ${{ !cancelled() && needs.docs.outputs.docs_only != 'true' }}
+    concurrency:
+      group: regression-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
     name: Lykos regression
     runs-on: macos-15
     timeout-minutes: 45
