@@ -9,9 +9,9 @@ A free, native macOS utility for Apple silicon Macs running macOS 14 or later. N
 
 [Features](#features) · [Dry-Run](#dry-run) · [Quick start](#quick-start) · [Documentation](#documentation) · [Credits](#credits)
 
-[![Watch the Lykos tour. The menu bar panel shows system health, resource usage, top processes and the Awake shortcut.](docs/images/lykos-tour.jpg)](docs/videos/lykos-tour.mp4)
+![Animated Lykos tour showing cleanup results, disk usage, app management and the menu bar monitor](docs/images/lykos-tour.webp)
 
-**[Watch the 50-second tour](docs/videos/lykos-tour.mp4)** (4K MP4, 24 MB) · [View the Clean screen](docs/images/overview.png)
+**50-second preview · Silent loop** · [Download the video with sound (4K MP4, 24 MB)](https://raw.githubusercontent.com/wytagnes0701/lykos/main/docs/videos/lykos-tour.mp4) · [View the Clean screen](docs/images/overview.png)
 
 See how to review a cleanup before deleting files, find large folders, manage apps and check system health from the menu bar.
 
