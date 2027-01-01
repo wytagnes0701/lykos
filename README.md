@@ -1,6 +1,6 @@
 # <img src="docs/images/wolf.png" width="48" alt=""> Lykos
 
-**Find what fills your Mac, preview a cleanup and monitor performance from the menu bar.**
+**Free up space, monitor performance and keep your Mac awake with one app.**
 
 A free, native macOS utility for Apple silicon Macs running macOS 14 or later. No account or subscription required.
 
@@ -9,7 +9,11 @@ A free, native macOS utility for Apple silicon Macs running macOS 14 or later. N
 
 [Features](#features) · [Dry-Run](#dry-run) · [Quick start](#quick-start) · [Documentation](#documentation) · [Credits](#credits)
 
-![Lykos Clean screen with Earth, the Moon shortcut to AI Cleanup and Scan your Mac](docs/images/overview.png)
+[![Watch the Lykos tour. The menu bar panel shows system health, resource usage, top processes and the Awake shortcut.](docs/images/lykos-tour.jpg)](docs/videos/lykos-tour.mp4)
+
+**[Watch the 50-second tour](docs/videos/lykos-tour.mp4)** (4K MP4, 24 MB) · [View the Clean screen](docs/images/overview.png)
+
+See how to review a cleanup before deleting files, find large folders, manage apps and check system health from the menu bar.
 
 ## Features
 
